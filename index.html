@@ -189,6 +189,14 @@ footer .wrap.col{display:block}
 .minor-list li{padding:11px 0;border-bottom:1px solid var(--line)}
 .minor-list strong{display:block;font-weight:500;font-size:.93rem}
 .minor-list span{color:var(--muted);font-size:.85rem}
+.services{display:flex;grid-template-columns:none;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 20px 22px;margin:0 -20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch}
+.services::-webkit-scrollbar{height:8px}.services::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.services .svc{flex:0 0 min(350px,84vw);scroll-snap-align:start}
+.svc-controls{display:flex;justify-content:flex-end;gap:8px;margin:-20px 0 14px}
+.svc-controls button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.svc-controls button:hover{border-color:var(--accent);color:var(--accent)}
+@media (hover:none){.svc-controls{display:none}}
+@media (max-width:700px){.services{grid-template-columns:none}.svc-controls{display:none}}
 </style>
 </head>
 <body>
@@ -283,7 +291,11 @@ footer .wrap.col{display:block}
       <h2>Soluciones para ordenar y escalar tu operación</h2>
       <p>Seis líneas de trabajo, cada una con alcance y entregables definidos. Pueden contratarse de forma independiente o como un programa integral.</p>
     </div>
-    <div class="services">
+    <div class="svc-controls" aria-hidden="false">
+      <button type="button" id="svc-prev" aria-label="Servicios anteriores">&#8249;</button>
+      <button type="button" id="svc-next" aria-label="Servicios siguientes">&#8250;</button>
+    </div>
+    <div class="services" id="svc-track" role="region" aria-label="Servicios" tabindex="0">
       <article class="svc" style="background:var(--bg)">
         <div class="svc-top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div><span class="q">¿Dónde estamos hoy?</span></div>
         <h3>Auditoría de operaciones</h3>
@@ -474,5 +486,12 @@ footer .wrap.col{display:block}
     <div class="foot-links"><a href="privacidad/">Privacidad</a><a href="aviso-legal/">Aviso legal</a><a href="terminos/">Términos</a><a href="libro-de-reclamaciones/">Libro de Reclamaciones</a></div>
   </div>
 </footer>
+<script>
+(function(){var t=document.getElementById('svc-track');if(!t)return;
+function step(){var c=t.querySelector('.svc');return c?c.getBoundingClientRect().width+20:340}
+document.getElementById('svc-prev').addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})});
+document.getElementById('svc-next').addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})});
+})();
+</script>
 </body>
 </html>
