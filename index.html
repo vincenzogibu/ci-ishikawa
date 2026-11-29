@@ -197,6 +197,26 @@ footer .wrap.col{display:block}
 .svc-controls button:hover{border-color:var(--accent);color:var(--accent)}
 @media (hover:none){.svc-controls{display:none}}
 @media (max-width:700px){.services{grid-template-columns:none}.svc-controls{display:none}}
+/* método centrado */
+#metodo .head{margin-left:auto;margin-right:auto;text-align:center}
+.steps{grid-template-columns:repeat(4,1fr)}
+.step{text-align:center;padding:0 14px}
+.step .n{width:60px;height:60px;font-size:1.35rem;margin:0 auto 20px}
+.step::after{top:30px;left:calc(50% + 38px);right:auto;width:calc(100% - 76px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr);row-gap:36px}.step::after{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.step{padding:0}}
+/* nosotros centrado */
+.about{align-items:center}
+.aud-photo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.aud-photo img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
+@media(min-width:860px){
+.aud{align-items:stretch}
+.aud > div:first-child{display:flex;flex-direction:column}
+.aud > div:first-child .btn{align-self:flex-start}
+.aud-photo{position:relative;flex:1 1 auto;min-height:200px}
+.aud-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:center 58%}
+.profiles{grid-auto-rows:1fr}
+}
 </style>
 </head>
 <body>
@@ -373,6 +393,7 @@ footer .wrap.col{display:block}
       <h2>Diseñado para empresas que buscan orden y control</h2>
       <p style="color:var(--muted);font-size:1.08rem">No se requiere un área de operaciones ni un sistema sofisticado. Trabajamos con la información y los recursos que ya tienes y los dejamos mejor organizados.</p>
       <a class="btn ghost" href="#contacto" style="margin-top:8px">Conversemos sobre tu caso</a>
+      <figure class="aud-photo"><img src="img/para-quien.jpg" alt="Pasillo de un almacén con estanterías altas llenas de mercancía" width="900" height="1200" loading="lazy"></figure>
     </div>
     <ul class="profiles">
       <li><div class="aud-icon"><svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6"/></svg></div><div><h3>Empresas en crecimiento</h3><p>Han crecido más rápido que sus procesos y necesitan una estructura que sostenga el siguiente nivel de actividad.</p></div></li>
