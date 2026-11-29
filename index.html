@@ -179,6 +179,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot-brand{margin-bottom:22px}.foot-brand img{height:54px}
 footer .wrap.col{display:block}
 @media(max-width:520px){header .brand .wm small{display:none}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}.check input{margin-top:4px;flex:none}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}.foot-links a{color:var(--muted);text-decoration:none}.foot-links a:hover{color:var(--ink);text-decoration:underline}
+.contact-card{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;align-content:start}.cc-row{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}.cc-label{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}.contact-card .btn{text-align:center}
 </style>
 </head>
 <body>
@@ -425,29 +428,15 @@ footer .wrap.col{display:block}
     <div>
       <div class="eyebrow">Contacto</div>
       <h2>Hablemos de tu operación</h2>
-      <p style="font-size:1.05rem;color:var(--muted)">Cuéntanos en pocas líneas qué necesitas mejorar. Te responderemos en un plazo de 2 días hábiles.</p>
-      <p><a class="mail" href="mailto:administracion@ci-ishikawa.com">administracion@ci-ishikawa.com</a></p>
+      <p style="font-size:1.05rem;color:var(--muted)">Cuéntanos en pocas líneas qué necesitas mejorar y te responderemos con los siguientes pasos.</p>
     </div>
-    <!-- TODO: conectar el formulario a un servicio (p. ej. Formspree) o a un script en el hosting -->
-    <form action="mailto:administracion@ci-ishikawa.com" method="post" enctype="text/plain">
-      <label>Nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Empresa<input name="empresa" autocomplete="organization"></label>
-      <label>Correo<input type="email" name="correo" required autocomplete="email"></label>
-      <label>Servicio de interés
-        <select name="servicio">
-          <option>No estoy seguro</option>
-          <option>Auditoría de operaciones</option>
-          <option>Organización y funciones</option>
-          <option>Procesos y SOP</option>
-          <option>Datos y tableros</option>
-          <option>Cadena de suministro</option>
-          <option>Preparación para un ERP</option>
-        </select>
-      </label>
-      <label>¿Qué necesitas mejorar?<textarea name="mensaje" required></textarea></label>
-      <button class="btn" type="submit">Enviar mensaje</button>
-      <p class="small" style="margin:0">Utilizaremos tus datos únicamente para responder tu consulta.</p>
-    </form>
+    <div class="contact-card">
+      <div class="cc-row"><span class="cc-label">Correo</span><a class="mail" href="mailto:administracion@ci-ishikawa.com">administracion@ci-ishikawa.com</a></div>
+      <div class="cc-row"><span class="cc-label">Ubicación</span><span>Lima, Perú</span></div>
+      <div class="cc-row"><span class="cc-label">Respuesta</span><span>En un plazo de 2 días hábiles</span></div>
+      <a class="btn" href="mailto:administracion@ci-ishikawa.com?subject=Consulta%20desde%20la%20web">Escribir un correo</a>
+      <p class="small" style="margin:0">Al escribirnos aceptas el tratamiento de tus datos según nuestra <a href="privacidad/" style="text-decoration:underline">política de privacidad</a>.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -461,7 +450,7 @@ footer .wrap.col{display:block}
   </div>
   <div class="wrap row">
     <div>© 2026 Consultorías e Inversiones Ishikawa S.A.C. · Lima, Perú</div>
-    <div>ci-ishikawa.com</div>
+    <div class="foot-links"><a href="privacidad/">Privacidad</a><a href="aviso-legal/">Aviso legal</a><a href="terminos/">Términos</a></div>
   </div>
 </footer>
 </body>
